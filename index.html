@@ -47,7 +47,9 @@ header :focus-visible{outline-color:#fff;outline-offset:-6px}
 .tile img{-webkit-user-drag:none}
 .away a{visibility:hidden}
 /* The architecture plans: a faint layer of their own, behind the text, the city's name and the cards */
-#plans{position:fixed;inset:0;overflow:clip;pointer-events:none;opacity:.36}
+#plans{position:fixed;inset:0;overflow:clip;pointer-events:none;opacity:.36;transition:opacity .6s}
+/* The plans leave while a postcard is open */
+body:has(#hand:not([hidden])) #plans{opacity:0}
 .plan{width:var(--plan)}.plan img{mask:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000),linear-gradient(#0000,#000 9%,#000 91%,#0000);mask-composite:intersect;display:block;width:100%;height:auto;aspect-ratio:1/.72;animation:veil 1.6s .5s backwards}
 /* The sun is the cursor. It shrinks and hangs beside the point over text and buttons, so nothing is hidden. */
 .sunny,.sunny *{cursor:none!important}
@@ -67,7 +69,7 @@ header :focus-visible{outline-color:#fff;outline-offset:-6px}
 .flip .side{backface-visibility:hidden;-webkit-backface-visibility:hidden}.flip .back{transform:rotateY(180deg)}
 .cap{font:400 max(var(--min),2.35cqw)/1.2 Archivo,Arial,sans-serif;text-transform:uppercase;letter-spacing:-.01em}
 .years{font-size:max(var(--min),3cqw)}
-.role{font:400 max(var(--min),3.75cqw)/1.42 Piazzolla,Georgia,serif;color:#4c4c4c}
+.role{font:400 max(var(--min),2.75cqw)/1.42 Piazzolla,Georgia,serif;color:#4c4c4c}
 .maker{display:flex;align-items:center;gap:1.4cqw;align-self:end;font:400 max(var(--min),2.5cqw)/1.2 Archivo,Arial,sans-serif;letter-spacing:.1em;color:#5c5c5c;white-space:nowrap}
 .maker img{width:3cqw;height:3cqw}
 .name{position:absolute;bottom:12.48cqw;writing-mode:vertical-rl;transform:rotate(180deg);font-family:Piazzolla,Georgia,serif;font-weight:900;font-variation-settings:'opsz' 30;line-height:1;letter-spacing:.05em;color:var(--grey);white-space:pre}
@@ -96,10 +98,7 @@ header :focus-visible{outline-color:#fff;outline-offset:-6px}
 .bar{display:flex;gap:6px;margin-bottom:26px}
 .bar button{flex:1;min-height:44px;border:0;background:var(--ink);color:#fff;font:500 14px/1 Archivo,Arial,sans-serif;cursor:pointer}
 .bar button:hover{background:#3a3a38}#pause{flex:0 0 92px}
-.cols{columns:15em 2;column-gap:calc(1.6*var(--g))}
-.cols section{break-inside:avoid;padding-bottom:16px}
-.cols h3{font:400 16px/1.2 Piazzolla,Georgia,serif;margin-bottom:4px}.cols p{line-height:1.4}
-.read .plan{background:var(--board);display:block;width:100%;height:auto;aspect-ratio:1/.72;margin:6px 0 8px}
+.about{line-height:1.4;max-width:44ch;margin-bottom:22px!important}
 .src{font-size:13px;line-height:1.5}.src a{text-underline-offset:3px}
 .src .go{display:inline-flex;align-items:center;min-height:44px;font-size:14px}
 .stage{position:sticky!important;top:var(--top);z-index:2}
@@ -153,9 +152,7 @@ const CARDS=[
  poem:'The City Rushes Past. The Horse Never Moves. Between Them, A Green Slope, White Marble And The Long Buenos Aires Afternoon.',
  place:'Plaza Mitre',where:'Avenida del Libertador, Recoleta',
  lead:'A bronze rider greets the avenue from the top of a slope that used to be the bank of the river.',
- statue:'Unveiled on 8 July 1927. Davide Calandra designed the monument and died before it was finished; Eduardo Rubino carried it on. The bronze stands on red granite, with allegories in Carrara marble around the base.',
- park:'The gardens next door belonged to the Unzué family, whose palace became the presidential residence and was where Eva Perón died. It was demolished after 1955, and the National Library now stands on the site.',
- look:'His hat. He holds it in his right hand, down beside the horse, in a greeting that is easy to miss from the pavement. At the foot of the plinth, find the youth bent over a lion.',
+ statue:'Unveiled on 8 July 1927. Davide Calandra died before it was finished, and Eduardo Rubino carried it on.',
  map:'Monumento a Bartolomé Mitre, Plaza Mitre, Recoleta, Buenos Aires',
  src:[['City of Buenos Aires','https://buenosaires.gob.ar/gcaba_historico/obras-renovadas-por-el-moa/general-bartolome-mitre'],['Equestrian Statues','https://equestrianstatue.org/mitre-bartolom/'],['Heritage register','https://buenosaires.gob.ar/areas/cultura/cpphc/sitios/detalle.php?id=27']]},
 {id:'floralis',name:'floralis genérica',menu:'Floralis Genérica',blue:4,gold:15,rest:1,col:3,years:'(2002)',
@@ -164,9 +161,7 @@ const CARDS=[
  poem:'Eighteen Tonnes Of Steel Pretending To Be A Flower. All Day The Sky Walks Across Its Petals, And Nobody Asks It To Leave.',
  place:'Plaza de las Naciones Unidas',where:'Avenida Figueroa Alcorta, Recoleta',
  lead:'The only monument on this walk that honours nobody: it is dedicated to all the flowers in the world.',
- statue:'Eduardo Catalano, an Argentine architect, designed it, paid for it and gave it to the city on 13 April 2002. It is about 20 metres tall and weighs 18 tonnes, in stainless steel and aluminium. Light sensors and hydraulics were built in so the petals could open in the morning and close at dusk.',
- park:'In the 1970s this lawn was reserved for a national mausoleum, the Altar of the Fatherland. That plan was dropped. Today the flower stands over a round pool, near the Law School and the National Museum of Fine Arts.',
- look:'The park itself. The petals are mirrors, so the lawn, the trees and the sky all bend across the steel, and the picture changes with every step around the pool.',
+ statue:'The architect Eduardo Catalano designed it, paid for it and gave it to the city in 2002. It is about 20 metres tall and weighs 18 tonnes.',
  map:'Floralis Genérica, Buenos Aires',
  src:[['Buenos Aires Tourism','https://turismo.buenosaires.gob.ar/en/otros-establecimientos/floralis-generica'],['City of Buenos Aires','https://buenosaires.gob.ar/gcaba_historico/floralis-generica-reparada'],['United Nations Square','https://en.wikipedia.org/wiki/United_Nations_Square_(Buenos_Aires)']]},
 {id:'del-valle',name:'aristóbulo del valle',menu:'Aristóbulo del Valle',blue:15,gold:6,rest:1,col:3,years:'(1845–1896)',
@@ -175,9 +170,7 @@ const CARDS=[
  poem:'They Carved Him Twice. The First Was Broken Before Anyone Applauded. This One Keeps Its Voice In Marble, Above The Trees.',
  place:'Plaza República Oriental del Uruguay',where:'Avenida Figueroa Alcorta and Tagle',
  lead:'This is the second attempt. The first monument to Del Valle was attacked before it could be inaugurated.',
- statue:'Lola Mora carved the first one in 1906, and it was vandalised in Parque Tres de Febrero. Its bust went to La Plata and its female figure, The Echo, to the old zoo. The French sculptor Émile Peynot made this replacement, unveiled on 28 June 1924 and moved here in 1949.',
- park:'The square shares its avenue with the steel flower at Plaza de las Naciones Unidas, so the two postcards make one walk along Figueroa Alcorta.',
- look:'The woman at the front, who stands for Eloquence, for a senator famous as a speaker. Then read the plinth: it is carved 1846, although his biographers give 1845.',
+ statue:'Lola Mora carved the first one in 1906. Émile Peynot made this replacement, unveiled in 1924 and moved here in 1949.',
  map:'Plaza República Oriental del Uruguay, Figueroa Alcorta y Tagle, Buenos Aires',
  src:[['WebOeba monument record','https://weboeba.com/recoleta/parques/17uruguay/oe/adelvalle.html'],['El ojo del arte, on Lola Mora','https://elojodelarte.com/patrimonio/el-eco-la-elocuencia-de-lola-mora-202112061358'],['UNLP law review','https://revistas.unlp.edu.ar/RevistaAnalesJursoc/article/download/10110/10043/36201']]}
 ];
@@ -211,7 +204,7 @@ const back=c=>`<div class="side back">
 function fit(el){const n=el.querySelector('.name');if(!n)return;n.style.fontSize='20px';n.style.fontSize=(10*rh+9*G)/W*2000/n.offsetHeight+'cqw'}
 
 /* The board: one copy of each tile, wrapped round a loop that is always taller than the screen */
-const plan=(c,k='')=>`<img ${k} src="img/plan-${c.id}.svg" alt="Architecture plan of the park around ${c.menu}: its outline, lawns, paths, stairs, trees and statue, to scale">`;
+const plan=c=>`<img src="img/plan-${c.id}.svg" alt="Architecture plan of the park around ${c.menu}: its outline, lawns, paths, stairs, trees and statue, to scale">`;
 const link=(c,side)=>`<a href="#${c.id}" data-id="${c.id}" data-side="${side}" aria-label="Pick up the postcard of ${c.menu}, ${side?'picture':'name'} side"><div class="card">${side?back(c):front(c)}</div></a>`;
 const tiles=WIDE.tiles.flat().map(([k,id],i)=>{
   const el=document.createElement('div'),c=by(id);el.style.setProperty('--i',i);
@@ -298,12 +291,11 @@ function pick(c){
   $('hand').hidden=false;$('hand').scrollTop=0;$('board').inert=true;say(c);nav();
   $('held').innerHTML=`<div class="flip">${front(c)}${back(c)}</div>`;fit($('held'));ang=origin.dataset.side*180;tip=0;pose(0);
   $('count').textContent=`${CARDS.indexOf(c)+1} / ${CARDS.length}`;
-  $('read').innerHTML=`<h2>${c.menu}</h2><p class="lead">${c.lead}</p>
+  $('read').innerHTML=`<h2>${c.menu}</h2><p class="lead">${c.lead}</p><p class="about">${c.statue}</p>
   <dl class="facts"><dt>Place</dt><dd>${c.place}<br>${c.where}</dd><dt>By</dt><dd>${c.makers.join(', ')}</dd></dl>
   <div class="bar"><button id="turn"></button><button id="pause"></button></div>
-  <div class="cols"><section><h3>The statue</h3><p>${c.statue}</p></section><section><h3>The park</h3><p>${c.park}</p></section><section><h3>Look for</h3><p>${c.look}</p></section></div>
-  ${plan(c,'class="plan"')}<div class="src"><a class="go" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.map)}">Find it on the map</a>
-  <p>Sources: ${c.src.map(s=>`<a href="${s[1]}">${s[0]}</a>`).join(', ')}. Map: <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>, drawn to scale. Tree crowns and the statue are symbols.</p></div>`;
+  <div class="src"><a class="go" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(c.map)}">Find it on the map</a>
+  <p>Sources: ${c.src.map(s=>`<a href="${s[1]}">${s[0]}</a>`).join(', ')}</p></div>`;
   $('turn').onclick=turn;$('pause').onclick=()=>play(film().paused);
   if(!still){$('read').getAnimations().forEach(a=>{a.cancel();a.play()});$('held').animate([{transform:from(),transformOrigin:'0 0'},{transform:'none',transformOrigin:'0 0'}],{duration:900,easing:'cubic-bezier(.5,0,.1,1)'}).onfinish=look}else look();
   tileOf(origin).classList.add('away');settle();$('turn').focus({preventScroll:true});
